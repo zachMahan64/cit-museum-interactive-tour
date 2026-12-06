@@ -24,5 +24,3 @@ npm run deploy
 ```
 
 Then in the repo on GitHub: Settings -> Pages -> Source: "Deploy from a branch" -> `gh-pages` / `(root)`
-
-Option B, automatic on every push to `main`: the workflow in `.github/workflows/deploy.yml` does this. In Settings -> Pages, set Source to "GitHub Actions".
