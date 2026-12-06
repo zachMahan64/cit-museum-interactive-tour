@@ -34,7 +34,7 @@ const SUNLAB: string[] = [
 // "Stairs" page of the layout PDF: three cells per floor, cell 0 starting at floor 3.
 export const CELL_HEIGHT = FLOOR_HEIGHT / 3
 export const COLUMN_CELLS = 8
-const cell = (i: number, side = 0): [number, number, number] => [side * 0.28, (i + 0.5) * CELL_HEIGHT, -side * 0.28]
+const cell = (i: number): [number, number, number] => [0, (i + 0.5) * CELL_HEIGHT, 0]
 
 /** In walkthrough order: floor 3, up the stairs, floor 4, stairs, floor 5, stairs. */
 export const systems: MuseumSystem[] = [
@@ -46,6 +46,18 @@ export const systems: MuseumSystem[] = [
     pos: [4.9, floorY(3), -1.2],
     paragraphs: PLACEHOLDER,
     placeholder: true,
+  },
+  {
+    id: 'node-c',
+    title: 'Node C, 1981',
+    subtitle: 'Apollo DN400, Serial Number C',
+    location: 'Floor 3',
+    pos: [5.4, floorY(3), 1.6],
+    paragraphs: [
+      "The fifth machine to be delivered to any Apollo customer, this workstation was installed in Kassar House in March 1981. It and Node 11 (Apollo's sixth machine) were the department's first two workstations. They were originally used to prototype and test instructional software and to do research in animating algorithms. This work was instrumental in the early growth of the department and helped to obtain a $3 million National Science Foundation grant for experimental CS research, awarded in May 1982. This project was known as the Comprehensive Assistance to Undergraduate Science Education (CAUSE), and so the lab was called the CAUSE Lab (Foxboro Auditorium). Node C was last used in May 1988.",
+      "A total of 17 DN400 workstations were acquired, each costing tens of thousands of dollars, and most were placed in the Foxboro Auditorium by the beginning of the fall semester of 1982, where they were used in what was then the world's most advanced classroom for teaching computer science, the CAUSE Lab.",
+      'The DN400 was built using dual 8-megahertz Motorola MC68000 microprocessors (the second processor was used to get around a design bug in the 68000 that prevented easy implementation of virtual memory). Because of its use of wait states for memory access, it had an effective speed of 5 megahertz. It had 512 kilobytes of primary storage, 128 kilobytes of display memory, and a 33-megabyte disk. It was the first commercially successful workstation and employed the first commercially available transparently distributed file system. At Brown, the DN400s were augmented with Summagraphics data tablets as pointer devices.',
+    ],
   },
   {
     id: 'simale',
@@ -164,23 +176,11 @@ export const systems: MuseumSystem[] = [
     placeholder: true,
   },
   {
-    id: 'node-c',
-    title: 'Node C, 1981',
-    subtitle: 'Apollo DN400, Serial Number C',
-    location: 'Stairs',
-    pos: cell(4, -1),
-    paragraphs: [
-      "The fifth machine to be delivered to any Apollo customer, this workstation was installed in Kassar House in March 1981. It and Node 11 (Apollo's sixth machine) were the department's first two workstations. They were originally used to prototype and test instructional software and to do research in animating algorithms. This work was instrumental in the early growth of the department and helped to obtain a $3 million National Science Foundation grant for experimental CS research, awarded in May 1982. This project was known as the Comprehensive Assistance to Undergraduate Science Education (CAUSE), and so the lab was called the CAUSE Lab (Foxboro Auditorium). Node C was last used in May 1988.",
-      "A total of 17 DN400 workstations were acquired, each costing tens of thousands of dollars, and most were placed in the Foxboro Auditorium by the beginning of the fall semester of 1982, where they were used in what was then the world's most advanced classroom for teaching computer science, the CAUSE Lab.",
-      'The DN400 was built using dual 8-megahertz Motorola MC68000 microprocessors (the second processor was used to get around a design bug in the 68000 that prevented easy implementation of virtual memory). Because of its use of wait states for memory access, it had an effective speed of 5 megahertz. It had 512 kilobytes of primary storage, 128 kilobytes of display memory, and a 33-megabyte disk. It was the first commercially successful workstation and employed the first commercially available transparently distributed file system. At Brown, the DN400s were augmented with Summagraphics data tablets as pointer devices.',
-    ],
-  },
-  {
     id: 'node-87c',
     title: 'Node 87C, 1983',
     subtitle: 'Apollo DN300',
     location: 'Stairs',
-    pos: cell(4, 1),
+    pos: cell(4),
     paragraphs: [
       "The department acquired 60 of these machines, the second generation of Apollo workstations, for instruction and 15 for research. The instructional machines (of which this is one) arrived during the first two weeks of the 1983 fall semester; the research machines arrived over the course of the year starting in July 1983. The instructional machines replaced the DN400 workstations in the Foxboro Auditorium in Kassar House, and supported most of the department's instructional programming until May 1988 when the Computer Science Department moved to the CIT. These workstations were the base for BALSA (the Brown Algorithm Simulator and Animator). Node 87C was the instructor's demonstration machine and was located in the front of the auditorium, on the stage.",
       'The DN300 was built around an 8-megahertz Motorola MC68010 microprocessor (later versions used the 10-megahertz chip) and had 1.5 megabytes of primary storage. The instructional machines were diskless and were served by 16 file servers; the research machines had 33-megabyte disk drives.',
