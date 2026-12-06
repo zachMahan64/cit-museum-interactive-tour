@@ -3,7 +3,7 @@ import { Html, Line, OrbitControls } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
-import { FLOOR_HEIGHT, floorY, systems, type MuseumSystem } from '../data/systems'
+import { CELL_HEIGHT, COLUMN_CELLS, FLOOR_HEIGHT, floorY, systems, type MuseumSystem } from '../data/systems'
 
 type V3 = [number, number, number]
 
@@ -12,11 +12,11 @@ const LINE_ACTIVE = '#aeb6c0'
 const DOT = '#e6ebf0'
 const ACCENT = '#ffb347'
 
-const COLUMN_HALF = 0.7
+const COLUMN_HALF = 0.85
 const STAIR_INNER = 1.05
 const STAIR_OUTER = 2.35
 const WELL_HALF = 2.5
-const STAIR_TOP = 2 * FLOOR_HEIGHT + 2.4
+const STAIR_TOP = COLUMN_CELLS * CELL_HEIGHT
 const FLOOR_ITEM_LIFT = 0.3
 
 const INITIAL_CAMERA: V3 = [16, 14, 19]
@@ -88,13 +88,19 @@ function Stairs() {
   )
 }
 
+/** The display column inside the stairwell, divided into one cell per stair system. */
 function Column() {
-  const h = STAIR_TOP + 0.4
+  const h = STAIR_TOP
   const corners: [number, number][] = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
   return (
     <group>
-      <Line points={square(COLUMN_HALF, 0)} color={LINE_ACTIVE} lineWidth={1.2} />
-      <Line points={square(COLUMN_HALF, h)} color={LINE_ACTIVE} lineWidth={1.2} />
+      {Array.from({ length: COLUMN_CELLS + 1 }, (_, i) => {
+        const y = i * CELL_HEIGHT
+        const atFloor = i % 3 === 0
+        return (
+          <Line key={i} points={square(COLUMN_HALF, y)} color={atFloor ? LINE_ACTIVE : LINE} lineWidth={atFloor ? 1.2 : 0.9} />
+        )
+      })}
       {corners.map(([x, z], i) => (
         <Line key={i} points={[[x * COLUMN_HALF, 0, z * COLUMN_HALF], [x * COLUMN_HALF, h, z * COLUMN_HALF]]} color={LINE_ACTIVE} lineWidth={1.2} />
       ))}

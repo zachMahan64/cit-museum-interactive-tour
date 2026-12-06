@@ -30,16 +30,11 @@ const SUNLAB: string[] = [
   'The Sunlab served as a social hub of the Department, where students would oftentimes meet to work on homework and spend time, until the Pandemic, when many courses fully transitioned to assignments on students’ own computers. In 1983, Steve Jobs had come to Providence to present the new Macintosh to the Brown Computer Science Department. That and following models were insufficiently powerful for the Department’s needs, so the Department never populated its computer labs with Apple machines. 30 years on and following the Pandemic, most students ironically now use Apple computers for their work.',
 ]
 
-// Stair stops sit on the central column. Column faces, going up: +z, +x, -z, -x, ...
-const C = 0.85 // column half-width (0.7) + dot offset
-const stair = (face: number, y: number, slide = 0): [number, number, number] => {
-  switch (((face % 4) + 4) % 4) {
-    case 0: return [slide, y, C]
-    case 1: return [C, y, -slide]
-    case 2: return [-slide, y, -C]
-    default: return [-C, y, slide]
-  }
-}
+// The stair systems are stacked in one display column inside the stairwell, as on the
+// "Stairs" page of the layout PDF: three cells per floor, cell 0 starting at floor 3.
+export const CELL_HEIGHT = FLOOR_HEIGHT / 3
+export const COLUMN_CELLS = 8
+const cell = (i: number, side = 0): [number, number, number] => [side * 0.28, (i + 0.5) * CELL_HEIGHT, -side * 0.28]
 
 /** In walkthrough order: floor 3, up the stairs, floor 4, stairs, floor 5, stairs. */
 export const systems: MuseumSystem[] = [
@@ -127,7 +122,7 @@ export const systems: MuseumSystem[] = [
     title: 'The Ramtek, 1979',
     subtitle: 'Ramtek RM9400 Graphics Display Unit',
     location: 'Stairs',
-    pos: stair(0, 0.7),
+    pos: cell(0),
     paragraphs: [
       'The department\'s first raster graphics device, acquired in December 1979. It was originally connected to Nancy (the Department’s original VAX-11/780) and later to Sluggo (another VAX-11/780). It replaced BUGS (Brown University Graphics System, a long-standing project led by Professor Andy van Dam beginning in 1971 at 180 George Street) as the primary research facility of the Brown Computer Graphics Group and was last used in late 1986. Notable software projects using this machine included the Interactive Graphical Documents project, BRUWIN (the Brown University Window Manager), and the 4D animation project.',
       'The Ramtek has a resolution of 1280 x 1024 in eight planes. It had an 8-in, 24-out color-lookup table and used a Summagraphics data tablet. It required 1.45 microseconds to draw each pixel, and thus took 2 seconds to draw a screen-sized filled rectangle.',
@@ -138,7 +133,7 @@ export const systems: MuseumSystem[] = [
     title: 'Sun 3/60',
     subtitle: 'Sun Workstation',
     location: 'Stairs',
-    pos: stair(1, 1.9),
+    pos: cell(1),
     paragraphs: PLACEHOLDER,
     placeholder: true,
   },
@@ -146,7 +141,7 @@ export const systems: MuseumSystem[] = [
     id: 'mac-plus',
     title: 'Macintosh Plus',
     location: 'Stairs',
-    pos: stair(2, 3.1),
+    pos: cell(2),
     paragraphs: PLACEHOLDER,
     placeholder: true,
     emulators: [{ label: 'Infinite Mac (System 3.0, Mac Plus era)', url: 'https://infinitemac.org/1986/System%203.0' }],
@@ -164,7 +159,7 @@ export const systems: MuseumSystem[] = [
     title: 'Fritzi',
     subtitle: 'Sun-1 Workstation',
     location: 'Stairs',
-    pos: stair(3, 4.5),
+    pos: cell(3),
     paragraphs: PLACEHOLDER,
     placeholder: true,
   },
@@ -173,7 +168,7 @@ export const systems: MuseumSystem[] = [
     title: 'Node C, 1981',
     subtitle: 'Apollo DN400, Serial Number C',
     location: 'Stairs',
-    pos: stair(0, 5.8, -0.35),
+    pos: cell(4, -1),
     paragraphs: [
       "The fifth machine to be delivered to any Apollo customer, this workstation was installed in Kassar House in March 1981. It and Node 11 (Apollo's sixth machine) were the department's first two workstations. They were originally used to prototype and test instructional software and to do research in animating algorithms. This work was instrumental in the early growth of the department and helped to obtain a $3 million National Science Foundation grant for experimental CS research, awarded in May 1982. This project was known as the Comprehensive Assistance to Undergraduate Science Education (CAUSE), and so the lab was called the CAUSE Lab (Foxboro Auditorium). Node C was last used in May 1988.",
       "A total of 17 DN400 workstations were acquired, each costing tens of thousands of dollars, and most were placed in the Foxboro Auditorium by the beginning of the fall semester of 1982, where they were used in what was then the world's most advanced classroom for teaching computer science, the CAUSE Lab.",
@@ -185,7 +180,7 @@ export const systems: MuseumSystem[] = [
     title: 'Node 87C, 1983',
     subtitle: 'Apollo DN300',
     location: 'Stairs',
-    pos: stair(0, 5.8, 0.35),
+    pos: cell(4, 1),
     paragraphs: [
       "The department acquired 60 of these machines, the second generation of Apollo workstations, for instruction and 15 for research. The instructional machines (of which this is one) arrived during the first two weeks of the 1983 fall semester; the research machines arrived over the course of the year starting in July 1983. The instructional machines replaced the DN400 workstations in the Foxboro Auditorium in Kassar House, and supported most of the department's instructional programming until May 1988 when the Computer Science Department moved to the CIT. These workstations were the base for BALSA (the Brown Algorithm Simulator and Animator). Node 87C was the instructor's demonstration machine and was located in the front of the auditorium, on the stage.",
       'The DN300 was built around an 8-megahertz Motorola MC68010 microprocessor (later versions used the 10-megahertz chip) and had 1.5 megabytes of primary storage. The instructional machines were diskless and were served by 16 file servers; the research machines had 33-megabyte disk drives.',
@@ -196,7 +191,7 @@ export const systems: MuseumSystem[] = [
     title: 'Gort, 1992',
     subtitle: 'Robot',
     location: 'Stairs',
-    pos: stair(1, 7.0),
+    pos: cell(5),
     paragraphs: [
       'Gort, one of several robots used in robot-navigation research during the 1990s, is named after the robot in the 1951 science fiction epic, "The Day the Earth Stood Still." The basic mobile platform is a Real World Interface B21 holomic (turn-in-place) four-wheel Synchro-drive base capable of carrying a 200-lb payload and supplying 1500 watt-hours of independent battery power for on-board computation and sensing. The sensor package includes a ring of sonars and near-infrared proximity sensors and a Sensus 500 laser ranging system manufactured by Nomadics Technologies.',
       'While in use, it was not uncommon to see Gort pass by while in the CIT. Hear more about Gort on the audio guide.',
@@ -223,14 +218,14 @@ export const systems: MuseumSystem[] = [
     id: 'sun-ultra-10',
     title: 'Sun Ultra 10',
     location: 'Stairs',
-    pos: stair(2, 8.6),
+    pos: cell(6),
     paragraphs: SUNLAB,
   },
   {
     id: 'vt100',
     title: 'VT100',
     location: 'Stairs',
-    pos: stair(3, 9.7),
+    pos: cell(7),
     paragraphs: PLACEHOLDER,
     placeholder: true,
     emulators: [{ label: 'PCjs VT100', url: 'https://www.pcjs.org/machines/dec/vt100/' }],
