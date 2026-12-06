@@ -16,7 +16,8 @@ const COLUMN_HALF = 0.85
 const STAIR_INNER = 1.05
 const STAIR_OUTER = 2.35
 const WELL_HALF = 2.5
-const STAIR_TOP = COLUMN_CELLS * CELL_HEIGHT
+const COLUMN_TOP = COLUMN_CELLS * CELL_HEIGHT
+const STAIR_TOP = floorY(5) // stairs end at floor 5; the column continues above it
 const FLOOR_ITEM_LIFT = 0.3
 
 const INITIAL_CAMERA: V3 = [16, 14, 19]
@@ -90,7 +91,7 @@ function Stairs() {
 
 /** The display column inside the stairwell, divided into one cell per stair system. */
 function Column() {
-  const h = STAIR_TOP
+  const h = COLUMN_TOP
   const corners: [number, number][] = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
   return (
     <group>
