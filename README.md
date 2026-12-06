@@ -17,10 +17,7 @@ Each system has its own link: `.../#/nancy`, `.../#/simale`, etc.
 
 ## Publish to GitHub Pages
 
-Option A, one command (publishes `dist/` to a `gh-pages` branch):
-
 ```sh
 npm run deploy
 ```
-
 Then in the repo on GitHub: Settings -> Pages -> Source: "Deploy from a branch" -> `gh-pages` / `(root)`
